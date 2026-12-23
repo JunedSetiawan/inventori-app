@@ -9,7 +9,7 @@
         @csrf
         @include('pages.partials.form-errors')
         <span class=" flex flex-col">
-            <label for=""> Date Purchase</label>
+            <label for=""> Purchase Date</label>
             <input type="date" name="date" class="rounded" required value="{{ $purchase->date }}" id="date-purchase">
         </span>
 

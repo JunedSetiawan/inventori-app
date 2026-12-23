@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="headerNav">
-        {{ __('Create Inventory') }}
+        {{ __('Create User') }}
     </x-slot>
 
 

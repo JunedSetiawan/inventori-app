@@ -9,7 +9,7 @@
         @include('pages.partials.form-errors')
         <section class="AddRemove items-center space-y-4">
             <span class=" flex flex-col">
-                <label for=""> Date Sale</label>
+                <label for=""> Purchase Date</label>
                 <input type="date" name="date" class="rounded" required value="">
             </span>
             <div class="space-x-3 border-2 rounded-md p-5 flex">
