@@ -67,7 +67,7 @@
                     '" class="rounded"><option value="" disabled selected>Select The Inventory..</option></select></span></span><span class="flex flex-col"><label for=""> Qty</label><input type="number" name="field[' +
                     fieldIndex +
                     '][qty]" id="qty_' + x +
-                    '" class="rounded" placeholder="entry the Quantity field" min="0"></span><span class="flex flex-col"><label for=""> Price</label><input type="number" name="field[' +
+                    '" class="rounded" placeholder="entry the Quantity field" min="1"></span><span class="flex flex-col"><label for=""> Price</label><input type="number" name="field[' +
                     fieldIndex +
                     '][price]" id="price_' + x +
                     '" class="rounded" placeholder="entry the Price field" min="0"></span><a href="#" class="remove_field btn btn-error mt-5">Remove</a></div>'

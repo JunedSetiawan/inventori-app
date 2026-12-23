@@ -4,54 +4,39 @@ namespace App\Policies;
 
 use App\Models\Purchase;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class PurchasePolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Super admins, managers and purchase staff can see the list.
      */
     public function viewAny(User $user): bool
     {
-        if ($user->isSuperAdmin() || $user->isPurchase() || $user->isManager()) {
-            return true;
-        }
+        return $user->isSuperAdmin() || $user->isManager() || $user->isPurchase();
     }
 
-
     /**
-     * Determine whether the user can create models.
+     * Super admins and purchase staff can record a purchase.
      */
     public function create(User $user): bool
     {
-        if ($user->isSuperAdmin() || $user->isPurchase()) {
-            return true;
-        }
+        return $user->isSuperAdmin() || $user->isPurchase();
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Super admins can edit any purchase; purchase staff only their own.
      */
     public function update(User $user, Purchase $purchase): bool
     {
-        if ($user->isSuperAdmin()) {
-            return true;
-        }
-        if ($user->isPurchase()) {
-            return $user->id == $purchase->user_id;
-        }
+        return $user->isSuperAdmin()
+            || ($user->isPurchase() && (int) $user->id === (int) $purchase->user_id);
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Same rule as updating.
      */
     public function delete(User $user, Purchase $purchase): bool
     {
-        if ($user->isSuperAdmin()) {
-            return true;
-        }
-        if ($user->isPurchase()) {
-            return $user->id == $purchase->user_id;
-        }
+        return $this->update($user, $purchase);
     }
 }

@@ -22,9 +22,9 @@ class InventoriRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string'],
-            'stock' => ['required', 'numeric'],
-            'price' => ['required', 'numeric'],
+            'name' => ['required', 'string', 'max:255'],
+            'stock' => ['required', 'integer', 'min:0'],
+            'price' => ['required', 'integer', 'min:0'],
         ];
     }
 }

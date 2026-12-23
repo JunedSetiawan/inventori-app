@@ -6,6 +6,7 @@
 
     <form class="bg-base-100 space-y-3 p-5 " action="{{ route('sales.store') }}" method="post">
         @csrf
+        @include('pages.partials.form-errors')
         <section class="AddRemove items-center space-y-4">
             <span class=" flex flex-col">
                 <label for=""> Date Sale</label>
@@ -21,7 +22,7 @@
                 <span class=" flex flex-col">
                     <label for=""> Qty</label>
                     <input type="number" name="field[0][qty]" class="rounded" placeholder="entry the Quantity field"
-                        min="0" required>
+                        min="1" required>
                 </span>
                 <span class=" flex flex-col">
                     <label for=""> Price</label>

@@ -4,55 +4,39 @@ namespace App\Policies;
 
 use App\Models\Sales;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class SalesPolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Super admins, managers and sales staff can see the list.
      */
     public function viewAny(User $user): bool
     {
-        if ($user->isSuperAdmin() || $user->isSales() || $user->isManager()) {
-            return true;
-        }
+        return $user->isSuperAdmin() || $user->isManager() || $user->isSales();
     }
 
     /**
-     * Determine whether the user can create models.
+     * Super admins and sales staff can record a sale.
      */
     public function create(User $user): bool
     {
-        if ($user->isSuperAdmin() || $user->isSales()) {
-            return true;
-        }
+        return $user->isSuperAdmin() || $user->isSales();
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Super admins can edit any sale; sales staff only their own.
      */
     public function update(User $user, Sales $sales): bool
     {
-        if ($user->isSuperAdmin()) {
-            return true;
-        }
-
-        if ($user->isSales()) {
-            return $user->id == $sales->user_id;
-        }
+        return $user->isSuperAdmin()
+            || ($user->isSales() && (int) $user->id === (int) $sales->user_id);
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Same rule as updating.
      */
     public function delete(User $user, Sales $sales): bool
     {
-        if ($user->isSuperAdmin()) {
-            return true;
-        }
-
-        if ($user->isSales()) {
-            return $user->id == $sales->user_id;
-        }
+        return $this->update($user, $sales);
     }
 }

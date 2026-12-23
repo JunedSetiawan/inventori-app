@@ -10,9 +10,13 @@
         @can('manage-purchase')
             <x-splade-cell Actions as="$purchase">
                 <div class="space-x-3">
-                    <a href="{{ route('purchase.edit', $purchase->id) }}" class="btn btn-secondary">Edit</a>
-                    <Link confirm href="{{ route('purchase.destroy', $purchase->id) }}" class="btn btn-error" method="DELETE">
-                    Delete</Link>
+                    @can('update', $purchase)
+                        <a href="{{ route('purchase.edit', $purchase->id) }}" class="btn btn-secondary">Edit</a>
+                    @endcan
+                    @can('delete', $purchase)
+                        <Link confirm href="{{ route('purchase.destroy', $purchase->id) }}" class="btn btn-error" method="DELETE">
+                        Delete</Link>
+                    @endcan
                 </div>
             </x-splade-cell>
         @endcan

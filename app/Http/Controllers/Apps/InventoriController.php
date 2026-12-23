@@ -104,6 +104,16 @@ class InventoriController extends Controller
     {
         $this->authorize('delete', $inventori);
 
+        // Deleting would cascade into the sales and purchase details and change past totals.
+        $used = \App\Models\SalesDetail::where('inventori_id', $inventori->id)->exists()
+            || \App\Models\PurchaseDetail::where('inventori_id', $inventori->id)->exists();
+
+        if ($used) {
+            Toast::warning("{$inventori->name} is used in sales or purchases and cannot be deleted")->autoDismiss(5);
+
+            return redirect()->route('inventory.index');
+        }
+
         $inventori->delete();
 
         Toast::message('Inventori deleted successfully')->autoDismiss(5);

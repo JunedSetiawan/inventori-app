@@ -9,11 +9,13 @@
     <x-splade-table :for="$users">
         @can('manage-user')
             <x-splade-cell Actions as="$user">
-                <div class="space-x-3">
+                @unless ($user->isSuperAdmin())
+                    <div class="space-x-3">
                     <Link slideover href="{{ route('user.edit', $user->id) }}" class="btn btn-secondary">Edit</Link>
                     <Link confirm href="{{ route('user.destroy', $user->id) }}" class="btn btn-error" method="DELETE">Delete
                     </Link>
                 </div>
+                @endunless
             </x-splade-cell>
         @endcan
     </x-splade-table>

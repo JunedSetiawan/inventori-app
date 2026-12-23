@@ -53,6 +53,7 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        abort_if($user->isSuperAdmin(), 403, 'Super admin accounts cannot be changed here.');
         $this->spladeTitle('Edit User');
 
         $roles = [
@@ -70,6 +71,7 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user)
     {
         $this->authorize('update', \App\Models\User::class);
+        abort_if($user->isSuperAdmin(), 403, 'Super admin accounts cannot be changed here.');
 
         $validated = $request->validated();
 
@@ -83,6 +85,15 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $this->authorize('delete', \App\Models\User::class);
+        abort_if($user->isSuperAdmin(), 403, 'Super admin accounts cannot be deleted.');
+
+        // The foreign keys cascade, so deleting would also erase this user's
+        // transactions without putting the stock back.
+        if ($user->sales()->exists() || $user->purchase()->exists()) {
+            Toast::warning("{$user->name} has recorded transactions and cannot be deleted")->autoDismiss(5);
+
+            return redirect()->route('user.index');
+        }
 
         $user->delete();
 

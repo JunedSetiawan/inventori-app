@@ -7,6 +7,7 @@
     <form class="bg-base-100 space-y-3 p-5 " action="{{ route('sales.update', $sale->id) }}" method="POST">
         @method('PUT')
         @csrf
+        @include('pages.partials.form-errors')
         <span class=" flex flex-col">
             <label for=""> Date Sale</label>
             <input type="date" name="date" class="rounded" required value="{{ $sale->date }}" id="date-sale">
@@ -29,7 +30,7 @@
                             <label for="qty_{{ $index }}"> Qty</label>
                             <input type="number" name="field[{{ $index }}][qty]" id="qty_{{ $index }}"
                                 class="rounded" value="{{ $sale_detail->qty }}" placeholder="Enter the Quantity field"
-                                min="0" required>
+                                min="1" required>
                         </span>
                         <span class="flex flex-col">
                             <label for="price_{{ $index }}"> Price</label>
