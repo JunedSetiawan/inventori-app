@@ -217,4 +217,28 @@ class InventoryAppTest extends TestCase
         $this->actingAs($admin)->delete(route('user.destroy', $idle));
         $this->assertNull($idle->fresh());
     }
+
+    // --- dashboard --------------------------------------------------------
+
+    public function test_dashboard_reports_are_scoped_to_the_role(): void
+    {
+        $item = $this->item(50, 2000);
+        $seller = $this->user('sales');
+        $other = $this->user('sales');
+        $mine = Sales::create(['date' => now()->toDateString(), 'user_id' => $seller->id]);
+        $mine->salesDetail()->create(['inventori_id' => $item->id, 'qty' => 3, 'price' => 2000]);
+        $theirs = Sales::create(['date' => now()->toDateString(), 'user_id' => $other->id]);
+        $theirs->salesDetail()->create(['inventori_id' => $item->id, 'qty' => 5, 'price' => 2000]);
+
+        $this->actingAs($seller)->get('/dashboard')->assertOk()
+            ->assertSee($mine->number)->assertDontSee($theirs->number)
+            ->assertSee('Rp 6.000')->assertDontSee('Purchase spending');
+
+        $this->actingAs($this->user('manager'))->get('/dashboard')->assertOk()
+            ->assertSee($mine->number)->assertSee($theirs->number)
+            ->assertSee('Rp 16.000')->assertSee('Purchase spending');
+
+        $this->actingAs($this->user('purchase'))->get('/dashboard')->assertOk()
+            ->assertDontSee($mine->number)->assertDontSee('Best-selling items');
+    }
 }
